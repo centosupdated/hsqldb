@@ -32,7 +32,7 @@
 
 Name:           hsqldb
 Version:        1.8.1.3
-Release:        14%{?dist}
+Release:        15%{?dist}
 Epoch:          1
 Summary:        HyperSQL Database Engine
 License:        BSD
@@ -58,6 +58,7 @@ Patch0:         %{name}-1.8.0-scripts.patch
 Patch1:         hsqldb-tmp.patch
 Patch2:         %{name}-1.8.0-specify-su-shell.patch
 Patch3:         %{name}-jdbc-4.1.patch
+Patch4:         %{name}-1.8.0-CVE-2022-41853.patch
 
 BuildRequires:  ant
 BuildRequires:  jpackage-utils >= 0:1.5
@@ -134,6 +135,7 @@ chmod -R go=u-w *
 %patch1 -p1
 %patch2
 %patch3 -p1
+%patch4 -p1
 
 cp %{SOURCE5} ./pom.xml
 
@@ -256,6 +258,10 @@ popd
 %{_datadir}/%{name}
 
 %changelog
+* Mon Nov 07 2022 Mikolaj Izdebski <mizdebsk@redhat.com> - 1:1.8.1.3-15
+- Fix possible remote code execution vulnerability
+- Resolves: CVE-2022-41853
+
 * Thu Oct  8 2015 Mikolaj Izdebski <mizdebsk@redhat.com> - 1:1.8.1.3-14
 - Remove dependency on initscripts
 - Add After=network.target to systemd service
